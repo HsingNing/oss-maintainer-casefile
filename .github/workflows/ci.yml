@@ -1,0 +1,23 @@
+name: Validate skill
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile bundled scripts
+        run: python -m py_compile scripts/*.py
+      - name: Smoke-test renderer
+        run: |
+          python scripts/render_casefile.py --input examples/minimal-casefile.json --output /tmp/casefile.md
+          grep -q 'Maintenance Casefile' /tmp/casefile.md

@@ -1,0 +1,4 @@
+interface:
+  display_name: "OSS Maintainer Casefile"
+  short_description: "Turn issues into review-ready, verifiable maintenance casefiles."
+  default_prompt: "Use $oss-maintainer-casefile to triage this issue and create a review-ready maintenance casefile."

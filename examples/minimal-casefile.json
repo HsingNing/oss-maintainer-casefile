@@ -1,0 +1,22 @@
+{
+  "title": "Reject malformed cache-control directives",
+  "kind": "bug",
+  "disposition": "ready-to-fix",
+  "summary": "Malformed directives are accepted and produce inconsistent cache behavior.",
+  "user_impact": "Clients can receive stale responses after a configuration typo.",
+  "evidence": [
+    {"label": "Observed", "detail": "Focused regression test fails on main."},
+    {"label": "Expected", "detail": "Invalid directives return a validation error."}
+  ],
+  "scope": {
+    "included": ["Parser validation", "Regression test"],
+    "excluded": ["Cache eviction redesign"]
+  },
+  "risks": [
+    {"level": "medium", "detail": "Stricter validation rejects formerly tolerated input.", "mitigation": "Document the change and test valid legacy forms."}
+  ],
+  "verification": [
+    {"command": "pytest tests/test_cache.py -k malformed", "status": "not-run", "detail": "Example command; run it in the target repository."}
+  ],
+  "handoff": ["Review public compatibility impact.", "Add release notes if the behavior is user-visible."]
+}
