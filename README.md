@@ -20,7 +20,8 @@ This Skill gives Codex an explicit, evidence-first workflow for those decisions.
 - A **read-only repository snapshot** that discovers contribution rules, CI, tests, release signals, and local Git context.
 - A compact **triage standard** with five clear dispositions instead of ambiguous “looks good” comments.
 - A portable **JSON-to-Markdown casefile renderer** that validates status values and keeps PR evidence consistent.
-- Guardrails against a common maintenance failure: describing an unrun test or unconfirmed diagnosis as fact.
+- An **evidence-state contract**: every claim is `observed`, `inferred`, or `unverified`, so handoffs cannot quietly turn assumptions into facts.
+- Guardrails against a common maintenance failure: a completed check needs its exit code, commit SHA, environment, and UTC timestamp before it can be described as verified.
 
 ## Install
 
@@ -48,7 +49,7 @@ python3 /path/to/oss-maintainer-casefile/scripts/render_casefile.py \
   --input casefile.json --output MAINTENANCE_CASEFILE.md
 ```
 
-The renderer accepts only explicit kinds, dispositions, risk levels, and verification states. An invalid verification status fails rather than silently producing a misleading report.
+The renderer accepts only explicit kinds, dispositions, risk levels, evidence states, and verification states. A completed check must include a matching exit code and execution metadata; an invalid or unsupported claim fails rather than silently producing a misleading report.
 
 ## Example result
 
