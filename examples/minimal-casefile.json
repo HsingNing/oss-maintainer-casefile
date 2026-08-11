@@ -1,12 +1,14 @@
 {
+  "schema_version": 2,
   "title": "Reject malformed cache-control directives",
   "kind": "bug",
   "disposition": "ready-to-fix",
   "summary": "Malformed directives are accepted and produce inconsistent cache behavior.",
   "user_impact": "Clients can receive stale responses after a configuration typo.",
   "evidence": [
-    {"label": "Observed", "detail": "Focused regression test fails on main."},
-    {"label": "Expected", "detail": "Invalid directives return a validation error."}
+    {"state": "observed", "detail": "Focused regression test fails on main.", "source": "pytest tests/test_cache.py -k malformed"},
+    {"state": "inferred", "detail": "The parser accepts malformed directives.", "basis": "The focused failure happens before cache storage."},
+    {"state": "unverified", "detail": "Legacy client compatibility is unknown.", "next_action": "Run compatibility coverage before merge."}
   ],
   "scope": {
     "included": ["Parser validation", "Regression test"],
@@ -16,7 +18,7 @@
     {"level": "medium", "detail": "Stricter validation rejects formerly tolerated input.", "mitigation": "Document the change and test valid legacy forms."}
   ],
   "verification": [
-    {"command": "pytest tests/test_cache.py -k malformed", "status": "not-run", "detail": "Example command; run it in the target repository."}
+    {"command": "pytest tests/test_cache.py -k malformed", "status": "not-run", "exit_code": null, "detail": "Example command; run it in the target repository."}
   ],
   "handoff": ["Review public compatibility impact.", "Add release notes if the behavior is user-visible."]
 }
